@@ -1,0 +1,7 @@
+## 0.0.2
+* rename `clearSubviewClasses` to `clearSubviewModifiers`. was a naming mistake.
+* set default animation to be CABasicAnimation with the **Standard Curve** from [material design (easing)](https://material.io/guidelines/motion/duration-easing.html#duration-easing-natural-easing-curves).
+* add the new **arc** effect from [material design (movement)](https://material.io/guidelines/motion/movement.html#movement-movement-within-screen-bounds).
+* add **arc** effect to **Basic**, **Menu**, & **ListToGrid** examples.
+* add the ability to show arc path in the Debug Plugin.
+* ignore `HeroModifiers` for source view when matched with a target view with the same `HeroID`
