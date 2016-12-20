@@ -22,7 +22,7 @@
 
 #### Thats all! Run and see.
 Views with matched `heroID` attribute will be automatically transitioned between view controllers.
-The `heroClass` attribute gives you more customization on how the transition is handled.
-For the playButton, we set the `heroClass` to be `rotate(1.6)`, which adds a rotation animation during the transition. 
+The `heroModifiers` attribute gives you more customization on how the transition is handled.
+For the playButton, we set the `heroModifiers` to be `rotate(1.6)`, which adds a rotation animation during the transition. 
 
-Hero also works great programmatically without Storyboard. For detailed explaination about how **Hero ID** & **Hero Class** work and supported animations, read the **[Usage Guide](https://github.com/lkzhao/Hero/blob/master/Resources/guide.md)**, or download the **[Source Code](http://github.com/lkzhao/Hero/zipball/master/)**.
+Hero also works great programmatically without Storyboard. For detailed explaination about how **Hero ID** & **Hero Modifiers** work and supported animations, read the **[Usage Guide](https://github.com/lkzhao/Hero/blob/master/Resources/guide.md)**, or download the **[Source Code](http://github.com/lkzhao/Hero/zipball/master/)**.
