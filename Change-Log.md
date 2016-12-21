@@ -5,3 +5,4 @@
 * add **arc** effect to **Basic**, **Menu**, & **ListToGrid** examples.
 * add the ability to show arc path in the Debug Plugin.
 * ignore `HeroModifiers` for source view when matched with a target view with the same `HeroID`
+* some small optimization & bug fixes
