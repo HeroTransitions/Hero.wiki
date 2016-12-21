@@ -64,8 +64,8 @@ fade() translate(0, -250) rotate(-1.6, 0, 0) scale(1.5)
 | Modifier Name | Description |
 | --- | --- |
 | fade             | Fade in or out when transitioning     |
-| position(x,y)    | Transition to a position              |
-| bounds(x,y,w,h)  | Transition to a bounds                |
+| position(x,y)    | Move to a position                    |
+| size(w,h)        | Grow/shrink to a size                 |
 | scale(s)         | Scale along both x & y axis           |
 | scale(x,y,z)     | Scale in 3d                           |
 | rotate(z)        | Rotate in 2d                          |
@@ -125,7 +125,7 @@ The `cascade` modifier automatically applies increasing `delay` heroModifiers to
 | delay | the initial delay before the first animation, default 0 |
 | forceMatchedToWait | whether or not to delay matched views until all cascading animations have started, default false |
 
-NOTE: matched views(views with the same `heroID`) won't have the cascading effect. however, you can use the 4th parameter to delay the start time of matched views until the last cascading animation have started. The matched views will animate simutanously with the cascading views by default.
+NOTE: matched views(views with the same `heroID`) won't have the cascading effect. however, you can use the 4th parameter to delay the start time of matched views until the last cascading animation have started. The matched views will animate simultaneously with the cascading views by default.
 
 ##### See the ListToGrid & ImageGallery Example for how `cascade` is used.
 
