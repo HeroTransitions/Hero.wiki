@@ -1,3 +1,8 @@
+## 0.0.3 (WIP)
+* Cleaner resume animation after an interactive transition.
+* plugin API: `seekTo(progress:Double)` changed to `seekTo(timePassed:TimeInterval)`
+* plugin API: `resume(progress:Double, reverse:Bool)` changed to `resume(timePassed:TimeInterval, reverse:Bool)`
+
 ## 0.0.2
 * rename `clearSubviewClasses` to `clearSubviewModifiers`. was a naming mistake.
 * set default animation to be CABasicAnimation with the **Standard Curve** from [material design (easing)](https://material.io/guidelines/motion/duration-easing.html#duration-easing-natural-easing-curves).
