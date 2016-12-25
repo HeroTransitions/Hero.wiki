@@ -2,6 +2,8 @@
 * Cleaner resume animation after an interactive transition.
 * plugin API: `seekTo(progress:Double)` changed to `seekTo(timePassed:TimeInterval)`
 * plugin API: `resume(progress:Double, reverse:Bool)` changed to `resume(timePassed:TimeInterval, reverse:Bool)`
+* provides dynamic duration by default.
+  [material design(duration & timing)](https://material.io/guidelines/motion/duration-easing.html#duration-easing-dynamic-durations)
 
 ## 0.0.2
 * rename `clearSubviewClasses` to `clearSubviewModifiers`. was a naming mistake.
