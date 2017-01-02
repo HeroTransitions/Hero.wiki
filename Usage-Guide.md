@@ -132,3 +132,8 @@ NOTE: matched views(views with the same `heroID`) won't have the cascading effec
 ### clearSubviewModifiers Modifier
 
 The `clearSubviewModifiers` modifier disables all `heroModifiers` attributes for a view's direct subviews.
+
+
+# UINavigationController & UITabBarController
+Hero also support transitions within a navigation controller or a tabbar controller.
+Just set the 'isHeroEnabled' attribute to true on the UINavigationController instance. Same for UITabBarController.
