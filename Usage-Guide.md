@@ -24,6 +24,8 @@ Drag the `Hero` folder into your project. [(Download)](http://github.com/lkzhao/
     viewController.isHeroEnabled = true
   ```
 
+For UINavigationController & UITabBarController, you will need to enabled Hero on the navigation controller instance or the tab bar controller instance.
+
 ## Attributes
 There are two important attributes to understand, `HeroID` and `HeroModifiers`. These are implemented as extensions(using associated objects) for `UIView`. Therefore, after the Hero library is imported, every `UIView` will have these two attributes. Both can be accessed from the Identity Inspector.
 
