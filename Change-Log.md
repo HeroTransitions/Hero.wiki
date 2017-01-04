@@ -1,3 +1,11 @@
+## 0.0.5
+* Add live injection example
+* Make `snapshotView` available to all HeroAnimators.
+* Add `heroWillStartTransition` & `heroDidEndTransition` callbacks to `HeroViewControllerDelegate`
+
+## 0.0.4
+* Add Carthage support
+
 ## 0.0.3
 * Cleaner resume animation after an interactive transition.
 * plugin API: `seekTo(progress:Double)` changed to `seekTo(timePassed:TimeInterval)`
