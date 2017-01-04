@@ -1,4 +1,4 @@
-## 0.0.5
+## 0.0.5 (WIP)
 * Add live injection example
 * Make `snapshotView` available to all HeroAnimators.
 * Add `heroWillStartTransition` & `heroDidEndTransition` callbacks to `HeroViewControllerDelegate`
