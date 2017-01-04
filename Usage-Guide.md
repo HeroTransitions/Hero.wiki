@@ -2,7 +2,11 @@
 
 #### Manual
 
-Drag the `Hero` folder into your project. [(Download)](http://github.com/lkzhao/Hero/zipball/master/Hero)
+Drag the `Hero` folder into your project. [(Download)](http://github.com/lkzhao/Hero/zipball/master)
+
+#### Carthage
+
+`github "lkzhao/Hero"`
 
 #### CocoaPods
 
