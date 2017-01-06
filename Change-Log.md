@@ -1,7 +1,9 @@
-## 0.0.5 (WIP)
+## 0.0.5
 * Add live injection example
 * Make `snapshotView` available to all HeroAnimators.
 * Add `heroWillStartTransition` & `heroDidEndTransition` callbacks to `HeroViewControllerDelegate`
+* Fix animation for UIStackView https://github.com/lkzhao/Hero/pull/18
+* Smoother UIImageView animation for bounds change https://github.com/lkzhao/Hero/pull/16
 
 ## 0.0.4
 * Add Carthage support
