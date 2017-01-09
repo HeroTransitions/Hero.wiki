@@ -7,12 +7,14 @@
 * add a shared singleton `Hero` object for controlling the interactive transition. Which can be accessed by `Hero.shared`
 * few changes to the protocols 
   * protocol **HeroAnimator**
+
      ```swift
      func temporarilySet(view:UIView, to modifiers:HeroModifiers)
      // to 
      func temporarilySet(view:UIView, targetState:HeroTargetState)
      ```
   * protocol **HeroViewControllerDelegate**
+
      ```swift
      @objc optional func wantInteractiveHeroTransition(context:HeroInteractiveContext) -> Bool
      // to
@@ -21,9 +23,9 @@
   * remove **HeroInteractiveContext** protocol
 * update **HeroPlugin** to conform to the new protocols definitions.
 * rename a few modifiers:
-  * **curve** -> **timingFunction**
-  * **sourceID** -> **source**
-  * **clearSubviewModifiers** -> **ignoreSubviewModifiers**
+  * **curve** → **timingFunction**
+  * **sourceID** → **source**
+  * **clearSubviewModifiers** → **ignoreSubviewModifiers**
 * fix a bug with `heroReplaceViewController` API. [PR 30](https://github.com/lkzhao/Hero/pull/30)
 * fix a bug with **UIStackView** not animating correctly. [PR 22](https://github.com/lkzhao/Hero/pull/22)
 * add **recursive** `ignoreSubviewModifiers` modifier
@@ -31,13 +33,14 @@
 
     <img src="https://cloud.githubusercontent.com/assets/3359850/21759371/a95e0bea-d5f8-11e6-8568-d0e02ef2b6fe.gif" width="200" />
 
-#### To migrate from previous versions:
+### To migrate from previous versions:
 
 Do a whole-project **find & replace**(cmd+option+shift+F) for:
-  * **heroModifiers** -> **heroModifierString**
-  * **curve** -> **timingFunction**
-  * **sourceID** -> **source**
-  * **clearSubviewModifiers** -> **ignoreSubviewModifiers**
+
+  * **heroModifiers** → **heroModifierString**
+  * **curve** → **timingFunction**
+  * **sourceID** → **source**
+  * **clearSubviewModifiers** → **ignoreSubviewModifiers**
 
  Remember to also replace these inside the storyboard. In code, please migrate to the new type-safe `heroModifiers`. It provides better type-checking and more functionality.
 
