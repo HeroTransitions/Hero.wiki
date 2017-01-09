@@ -90,8 +90,8 @@ Checkout [HeroModifier.swift](https://github.com/lkzhao/Hero/blob/master/Hero/He
 | --- | --- |
 | delay(time)                               | Delay for the animation               |
 | duration(time)                            | Duration for the animation, if unspecified, the duration will be calculated based on the distance travelled |
-| curve(curveName)                          | Timing function for the animation (`linear`, `easeIn`, `easeOut`, `easeInOut`, `standard`, `deceleration`, `acceleration`, `sharp`) |
-| curve(c1x, c1y, c2x, c2y)                 | Custom cubic bezier timing function for the animation |
+| timingFunction(curveName)                          | Timing function for the animation (`linear`, `easeIn`, `easeOut`, `easeInOut`, `standard`, `deceleration`, `acceleration`, `sharp`) |
+| timingFunction(c1x, c1y, c2x, c2y)                 | Custom cubic bezier timing function for the animation |
 | spring(stiffness, damping)                | **(iOS 9+)** Use spring animation with custom stiffness & damping. The duration will be automatically calculated. Will be ignored if `arc`, `curve`, or `duration` is set. |
 | zPosition(z)                              | The z axis height of the view during the animation phase. Not animatable. |
 | zPositionIfMatched(z)                     | The z axis height of the view during the animation phase if being matched with another view by `HeroID`. Not animatable. |
