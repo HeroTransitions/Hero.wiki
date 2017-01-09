@@ -1,4 +1,4 @@
-## 0.1.0 (WIP) 
+## 0.1.0
 * add **HeroModifier** class and **HeroTargetState** struct
   * **HeroModifier** is a swift enum-like class that provides the same functionality of the original string-based **heroModifiers**.
   * **HeroTargetState** is a struct that holds view state informations. It can be build from **[HeroModifier]**. Mostly used internally and for building **HeroPlugin**.
