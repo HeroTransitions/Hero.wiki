@@ -78,8 +78,8 @@ There are two important attributes to understand, `heroID` and `heroModifiers`. 
 ## HeroID
 
 `heroID` is the identifier for the view. When doing a transition between two view controllers,
-Hero will search through all the subviews for both view controllers and matches views with the same `HeroID`. Whenever a pair is discovered,
-Hero will automatically transition the views from source state to the destination state.
+Hero will search through all the subviews for both view controllers and matches views with the same `heroID`. Whenever a pair is discovered,
+Hero will automatically transit the views from source state to the destination state.
 
 ## HeroModifiers
 
