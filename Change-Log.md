@@ -1,3 +1,9 @@
+## 0.1.1
+* Swift Package Manager Support, Thanks to @mRs-
+* Bug fixes #41, #36, & #38
+* Cleaner navigation bar animation.
+* Better alpha animation support.
+
 ## 0.1.0
 * add **HeroModifier** class and **HeroTargetState** struct
   * **HeroModifier** is a swift enum-like class that provides the same functionality of the original string-based **heroModifiers**.
