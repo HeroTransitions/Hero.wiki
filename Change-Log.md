@@ -1,5 +1,5 @@
 ## 0.1.1
-* Swift Package Manager Support, Thanks to @mRs-
+* Swift Package Manager Support, Thanks to [@mRs-](https://github.com/mRs-)
 * Bug fixes #41, #36, & #38
 * Cleaner navigation bar animation.
 * Better alpha animation support.
