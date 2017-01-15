@@ -2,7 +2,7 @@
 
 #### Manual
 
-Drag the `Hero` folder into your project. [(Download)](http://github.com/lkzhao/Hero/zipball/master)
+Drag the `Sources` folder into your project. [(Download)](https://github.com/lkzhao/Hero/releases)
 
 #### Carthage
 
@@ -83,7 +83,7 @@ Hero will automatically transit the views from source state to the destination s
 
 ## HeroModifiers
 
-Use `heroModifiers` to specify animations alongside the main transition. Checkout [HeroModifier.swift](https://github.com/lkzhao/Hero/blob/master/Hero/HeroModifier.swift) for available modifiers.
+Use `heroModifiers` to specify animations alongside the main transition. Checkout [HeroModifier.swift](https://github.com/lkzhao/Hero/blob/master/Sources/HeroModifier.swift) for available modifiers.
 
 #### For example, to achieve the following effect, set the `heroModifiers` to be
 
@@ -93,9 +93,11 @@ view.heroModifiers = [.fade, .translate(x:0, y:-250), .rotate(x:-1.6), .scale(1.
 
 <img src="https://github.com/lkzhao/Hero/blob/master/Resources/heroTransition.gif?raw=true" width="300">
 
+Note: For matched views, the target view's heroModifier will be used. The source view's heroModifier will be ignored. When dismissing, the target view is the presentingViewController's view and the source view is the presentedViewController's view.
+
 ## HeroModifierString
 
-This is a string. It provides another way to set `heroModifiers`. It can be accessed through the storyboard.
+This is a string value. It provides another way to set `heroModifiers`. It can be accessed through the storyboard.
 
 It must be in the following syntax:
 
@@ -104,11 +106,11 @@ modifier1() modifier2(parameter1) modifier3(parameter1, parameter2) ...
 ```
 
 Parameters must be between a pair of parentheses, separated by a comma. 
-Each modifier must be separated by a space. Not all modifiers is settable by this properties.
+Each modifier must be separated by a space. Not all modifiers are settable by this.
 
 ## Modifiers
 
-Checkout [HeroModifier.swift](https://github.com/lkzhao/Hero/blob/master/Hero/HeroModifier.swift) for definition details.
+Checkout [HeroModifier.swift](https://github.com/lkzhao/Hero/blob/master/Sources/HeroModifier.swift) for definition details.
 
 ### Basic Modifiers
 | Modifier Name | Description |
@@ -149,6 +151,9 @@ Some of the modifiers **won't** work with matched views(views with the same `her
 NOTE: For other modifiers that works with matched views, the target view's modifiers will be used. the source view's modifiers will be ignored.
 
 ## Modifier Details
+
+### zPosition Modifier
+Hero cannot infer the correct zOrder of all the views. It currently always put destination views on top of the source views. Use the zPosition modifier to manually adjust the zOrder during the transition. See this issue for a reference use case: [Transition "flashes" view temporarily disappearing](https://github.com/lkzhao/Hero/issues/31)
 
 ### Arc Modifier
 When animating `position`, if **arc** is enabled. the view will follow a natural arc curve instead of going to the target position directly. See [material design](https://material.io/guidelines/motion/movement.html#movement-movement-within-screen-bounds) for more details.
