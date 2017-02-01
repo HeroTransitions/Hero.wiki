@@ -132,6 +132,7 @@ Checkout [HeroModifier.swift](https://github.com/lkzhao/Hero/blob/master/Sources
 | timingFunction(curveName)                          | Timing function for the animation (`linear`, `easeIn`, `easeOut`, `easeInOut`, `standard`, `deceleration`, `acceleration`, `sharp`) |
 | timingFunction(c1x, c1y, c2x, c2y)                 | Custom cubic bezier timing function for the animation |
 | spring(stiffness, damping)                | **(iOS 9+)** Use spring animation with custom stiffness & damping. The duration will be automatically calculated. Will be ignored if `arc`, `curve`, or `duration` is set. |
+| useGlobalCoordinateSpace                  | Force the view to use global coordinate space |
 | zPosition(z)                              | The z axis height of the view during the animation phase. Not animatable. |
 | zPositionIfMatched(z)                     | The z axis height of the view during the animation phase if being matched with another view by `HeroID`. Not animatable. |
 | source(HeroID)                            | Transition from a view with given heroID |
@@ -185,6 +186,25 @@ NOTE: matched views(views with the same `heroID`) won't have the cascading effec
 
 The `ignoreSubviewModifiers` modifier disables all `heroModifiers` attributes for a view's direct subviews.
 
+## Coordinate Space
+
+| Global coordinate space | Local (parent's) coordinate space |
+| ---- | ---- |
+| Animating views are **not** affected by parent views' attributes | Animating views are affected by parent views' attributes |
+| When parent view moves, subviews that have its own modifiers do **not** move with the parent view. I.e. they are being taken out of the view hierarchy. | When parent view moves, subviews that have its own modifiers move along with the parent view. I.e. similar to how a view behave when its parent view moves.  |
+| Used for matched views & views with `source` modifier. Global is the default prior to 0.1.3 | Local is the default coordinate space after 0.1.3 |
+
+```swift
+greyView.heroModifiers = [.translate(y:100)]
+blackView.heroModifiers = nil
+redView.heroModifiers = [.translate(x:50)]
+```
+
+### Global Coordinate Space Behavior (default before 0.1.3)
+<img src="https://cdn.rawgit.com/lkzhao/Hero/ecec15de7747d9541db9af62e4001da6bf0b3896/Resources/globalCoordinate.svg" />
+
+### Local Coordinate Space Behavior (default after 0.1.3)
+<img src="https://cdn.rawgit.com/lkzhao/Hero/ecec15de7747d9541db9af62e4001da6bf0b3896/Resources/localCoordinate.svg" />
 
 # UINavigationController & UITabBarController
 Hero also support transitions within a navigation controller or a tabbar controller.
