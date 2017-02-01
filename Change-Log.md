@@ -1,3 +1,19 @@
+## 0.1.3
+* Support **local coordinate space**.
+
+    | Global coordinate space | Local (parent's) coordinate space |
+    | ---- | ---- |
+    | Animating views are **not** affected by parent views' attributes | Animating views are affected by parent views' attributes |
+    | When parent view moves, subviews that have its own modifiers do **not** move with the parent view. I.e. they are being taken out of the view hierarchy. | When parent view moves, subviews that have its own modifiers move along with the parent view. I.e. similar to how a view behave when its parent view moves.  |
+    | Used for matched views & views with `source` modifier. Global is the default prior to 0.1.3 | Local is the default coordinate space after 0.1.3 |
+
+* New **useGlobalCoordinateSpace** modifier. Force the view to use global coordinate space. I.e. won't move with its parent view.
+
+## 0.1.2
+* `HeroPlugin` returning .infinity duration will be treated as wanting interactive transition
+* few bug fixes.
+* Update plugin API protocol to be more concise.
+
 ## 0.1.1
 * Swift Package Manager Support, Thanks to [@mRs-](https://github.com/mRs-)
 * Bug fixes #41, #36, & #38
