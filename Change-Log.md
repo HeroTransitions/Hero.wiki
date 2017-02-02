@@ -1,3 +1,6 @@
+## 0.1.4 (WIP)
+* fix a bug where changing orientation doesn't affect previous VC. https://github.com/lkzhao/Hero/issues/60
+
 ## 0.1.3
 * Support **local coordinate space**.
 
