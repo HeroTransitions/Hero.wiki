@@ -194,7 +194,7 @@ The `ignoreSubviewModifiers` modifier disables all `heroModifiers` attributes fo
 
 ### useScaleBasedSizeChange Modifier
 
-Force Hero use scale based size animation. This will convert all .size modifier into .scale modifier.
+Force Hero use scale based size animation. This will convert all `.size` modifier into `.scale` modifier.
 This is to help Hero animate layers that doesn't support bounds animation. Also gives better animation performance.
 
 ## Snapshot Types
