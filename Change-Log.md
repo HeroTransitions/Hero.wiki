@@ -1,3 +1,6 @@
+## 0.1.6
+* fix a regression introduced in 0.1.5 where animation for matched view might appear inconsistent.
+
 ## 0.1.5
 * fix a bug where toViewController's delegate callbacks are not being called
 * fix a bug where fromViewController's delegate callbacks receive incorrect parameters.
