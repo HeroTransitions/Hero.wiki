@@ -139,6 +139,10 @@ Checkout [HeroModifier.swift](https://github.com/lkzhao/Hero/blob/master/Sources
 | arc(intensity)                            | Make position animation follow a natural arc curve. |
 | cascade(deltaDelay, direction, forceMatchedToWait)        | Apply increasing delay to view's subview |
 | ignoreSubviewModifiers                    | Disables all `heroModifiers` for view's direct subviews |
+| useOptimizedSnapshot | Change snapshot type to OptimizedSnapshot, see [Snapshot Types](#snapshot-types) |
+| useNormalSnapshot | Change snapshot type to NormalSnapshot, see [Snapshot Types](#snapshot-types) |
+| useLayerRenderSnapshot | Change snapshot type to LayerRenderSnapshot, see [Snapshot Types](#snapshot-types) |
+| useNoSnapshot | Change snapshot type to NoSnapshot, see [Snapshot Types](#snapshot-types) |
 
 #### Modifiers Support for matched views
 Some of the modifiers **won't** work with matched views(views with the same `heroID`). These are:
@@ -186,6 +190,30 @@ NOTE: matched views(views with the same `heroID`) won't have the cascading effec
 
 The `ignoreSubviewModifiers` modifier disables all `heroModifiers` attributes for a view's direct subviews.
 
+## Snapshot Types
+Hero creates snapshots of your animating views when performing animations. Use the following four modifier to change how Hero take these snapshots.
+
+#### useOptimizedSnapshot
+    
+     With this modifier, Hero will create snapshot optimized for different view type when animating.
+     For custom views or views with masking, useOptimizedSnapshot might create snapshots
+     that appear differently than the actual view.
+     In that case, use .useNormalSnapshot or .useSlowRenderSnapshot to disable the optimization.
+
+#### useNormalSnapshot
+
+     Create snapshot using snapshotView(afterScreenUpdates:).
+
+#### useLayerRenderSnapshot
+
+     Create snapshot using layer.render(in: currentContext).
+     This is slower than .useNormalSnapshot but gives more accurate snapshot for some views (eg. UIStackView).
+
+#### useNoSnapshot
+
+     Force Hero to not create any snapshot when animating this view. Hence Hero will animate on the view directly.
+     This will mess up the view hierarchy. Therefore, view controllers have to rebuild its view structure after the transition finishes.
+
 ## Coordinate Space
 
 ### Global Coordinate Space (default before 0.1.3)
@@ -208,6 +236,39 @@ blackView.heroModifiers = nil
 redView.heroModifiers = [.translate(x:50)]
 ```
 
-# UINavigationController & UITabBarController
+## Navigation Helpers (dismiss, replace, unwind)
+
+Hero provides some useful navigation extension methods on UIViewController. Use these alongside with `pushViewController`, `presentViewController` to navigate between view controllers.
+
+#### func hero_dismissViewController()
+
+     Dismiss the current view controller with animation. Will perform a navigationController.popViewController 
+     if the current view controller is contained inside a navigationController.
+
+#### func hero_replaceViewController(with:UIViewController)
+
+     Replace the current view controller with another VC on the navigation/modal stack.
+
+#### func hero_unwindToRootViewController()
+
+     Unwind to the root view controller using Hero.
+
+#### func hero_unwindToViewController(_ toViewController:)
+
+     Unwind to a specific view controller using Hero.
+
+#### func hero_unwindToViewController(withSelector: Selector)
+
+     Unwind to a view controller that responds to the given selector using Hero.
+
+#### func hero_unwindToViewController(withClass: AnyClass)
+
+     Unwind to a view controller with given class using Hero.
+
+#### func hero_unwindToViewController(withMatchBlock: (UIViewController) -> Bool)
+
+     Unwind to a view controller that the match block returns true on.
+
+## UINavigationController & UITabBarController
 Hero also support transitions within a navigation controller or a tabbar controller.
 Just set the 'isHeroEnabled' attribute to true on the UINavigationController instance. Same for UITabBarController.
