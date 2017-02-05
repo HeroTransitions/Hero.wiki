@@ -139,6 +139,7 @@ Checkout [HeroModifier.swift](https://github.com/lkzhao/Hero/blob/master/Sources
 | arc(intensity)                            | Make position animation follow a natural arc curve. |
 | cascade(deltaDelay, direction, forceMatchedToWait)        | Apply increasing delay to view's subview |
 | ignoreSubviewModifiers                    | Disables all `heroModifiers` for view's direct subviews |
+| useScaleBasedSizeChange | Force Hero use scale based size animation. |
 | useOptimizedSnapshot | Change snapshot type to OptimizedSnapshot, see [Snapshot Types](#snapshot-types) |
 | useNormalSnapshot | Change snapshot type to NormalSnapshot, see [Snapshot Types](#snapshot-types) |
 | useLayerRenderSnapshot | Change snapshot type to LayerRenderSnapshot, see [Snapshot Types](#snapshot-types) |
@@ -189,6 +190,12 @@ NOTE: matched views(views with the same `heroID`) won't have the cascading effec
 ### ignoreSubviewModifiers Modifier
 
 The `ignoreSubviewModifiers` modifier disables all `heroModifiers` attributes for a view's direct subviews.
+
+
+### useScaleBasedSizeChange Modifier
+
+Force Hero use scale based size animation. This will convert all .size modifier into .scale modifier.
+This is to help Hero animate layers that doesn't support bounds animation. Also gives better animation performance.
 
 ## Snapshot Types
 Hero creates snapshots of your animating views when performing animations. Use the following four modifiers to change how Hero take these snapshots.
