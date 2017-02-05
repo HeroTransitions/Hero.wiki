@@ -1,3 +1,13 @@
+## 0.1.5
+* fix a bug where toViewController's delegate callbacks are not being called
+* fix a bug where fromViewController's delegate callbacks receive incorrect parameters.
+* Added **useScaleBasedSizeChange** modifier.
+    Force Hero use scale based size animation. This will convert all `.size` modifier into `.scale` modifier.
+    This is to help Hero animate layers that doesn't support bounds animation. Also gives better performance when animating.
+
+* fix a few bugs with `.useNoSnapshot`
+* new video player example.
+
 ## 0.1.4
 * fix a bug where changing orientation doesn't affect previous VC. https://github.com/lkzhao/Hero/issues/60
 * fix a bug where the presented view controller has incorrect frame. https://github.com/lkzhao/Hero/issues/63, https://github.com/lkzhao/Hero/issues/56
