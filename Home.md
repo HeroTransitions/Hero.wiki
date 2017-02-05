@@ -1,4 +1,4 @@
-<img src="https://cdn.rawgit.com/lkzhao/Hero/78f658b5a0946956a3036fa726338b74f8ea0512/Resources/Hero.svg" width="388"/>
+<img src="https://cdn.rawgit.com/lkzhao/Hero/bff6d87907006d1847ed0b7121e9fb4ac4d68320/Resources/Hero.svg" width="388"/>
 
 
 **Hero** is a library for building iOS view controller transitions. It provides a layer on top of the UIKit's cumbersome transition APIs. Making custom transitions an easy task for developers.
