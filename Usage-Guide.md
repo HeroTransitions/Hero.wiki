@@ -191,7 +191,7 @@ NOTE: matched views(views with the same `heroID`) won't have the cascading effec
 The `ignoreSubviewModifiers` modifier disables all `heroModifiers` attributes for a view's direct subviews.
 
 ## Snapshot Types
-Hero creates snapshots of your animating views when performing animations. Use the following four modifier to change how Hero take these snapshots.
+Hero creates snapshots of your animating views when performing animations. Use the following four modifiers to change how Hero take these snapshots.
 
 #### useOptimizedSnapshot
     
