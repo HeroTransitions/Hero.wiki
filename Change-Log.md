@@ -1,3 +1,6 @@
+## 0.1.7
+* fix a zPosition regression introduced in 0.1.5
+
 ## 0.1.6
 * fix a regression introduced in 0.1.5 where animation for matched view might appear inconsistent.
 
