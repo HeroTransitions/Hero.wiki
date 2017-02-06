@@ -159,7 +159,8 @@ NOTE: For other modifiers that works with matched views, the target view's modif
 ## Modifier Details
 
 ### zPosition Modifier
-Hero cannot infer the correct zOrder of all the views. It currently always put destination views on top of the source views. Use the zPosition modifier to manually adjust the zOrder during the transition. See this issue for a reference use case: [Transition "flashes" view temporarily disappearing](https://github.com/lkzhao/Hero/issues/31)
+Use the zPosition modifier to manually adjust the draw order during the transition. Inside the same coordinate space, views with the highest zPosition will appear on top of all the other views.
+Note that if the view is in a local coordinate space, it shares the same zPosition globally with the nearest global-spaced parent view. The zPosition modifier only adjust the draw order between sibling views inside the same coordinate space. Checkout [Coordinate Space](#coordinate-space) for more detail.
 
 ### Arc Modifier
 When animating `position`, if **arc** is enabled. the view will follow a natural arc curve instead of going to the target position directly. See [material design](https://material.io/guidelines/motion/movement.html#movement-movement-within-screen-bounds) for more details.
