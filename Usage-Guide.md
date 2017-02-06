@@ -134,7 +134,6 @@ Checkout [HeroModifier.swift](https://github.com/lkzhao/Hero/blob/master/Sources
 | spring(stiffness, damping)                | **(iOS 9+)** Use spring animation with custom stiffness & damping. The duration will be automatically calculated. Will be ignored if `arc`, `curve`, or `duration` is set. |
 | useGlobalCoordinateSpace                  | Force the view to use global coordinate space |
 | zPosition(z)                              | The z axis height of the view during the animation phase. Not animatable. |
-| zPositionIfMatched(z)                     | The z axis height of the view during the animation phase if being matched with another view by `HeroID`. Not animatable. |
 | source(HeroID)                            | Transition from a view with given heroID |
 | arc(intensity)                            | Make position animation follow a natural arc curve. |
 | cascade(deltaDelay, direction, forceMatchedToWait)        | Apply increasing delay to view's subview |
