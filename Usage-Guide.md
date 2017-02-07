@@ -113,15 +113,22 @@ Each modifier must be separated by a space. Not all modifiers are settable by th
 Checkout [HeroModifier.swift](https://github.com/lkzhao/Hero/blob/master/Sources/HeroModifier.swift) for definition details.
 
 ### Basic Modifiers
-| Modifier Name | Description |
-| --- | --- |
-| fade             | Fade in or out when transitioning     |
-| position         | Move to a position                    |
-| size             | Grow/shrink to a size                 |
-| scale            | Scale in 3d                           |
-| rotate           | Rotate in 3d                          |
-| perspective      | Set the transform's perspective       |
-| translate        | Translate in 3d                       |
+* fade
+* position
+* size
+* scale
+* rotate
+* perspective
+* translate
+* zPosition
+* opacity
+* shadowOpacity
+* shadowRadius
+* shadowColor
+* shadowOffset
+* shadowPath
+* borderColor
+* borderWidth
 
 ### Advance Modifiers
 
@@ -133,7 +140,6 @@ Checkout [HeroModifier.swift](https://github.com/lkzhao/Hero/blob/master/Sources
 | timingFunction(c1x, c1y, c2x, c2y)                 | Custom cubic bezier timing function for the animation |
 | spring(stiffness, damping)                | **(iOS 9+)** Use spring animation with custom stiffness & damping. The duration will be automatically calculated. Will be ignored if `arc`, `curve`, or `duration` is set. |
 | useGlobalCoordinateSpace                  | Force the view to use global coordinate space |
-| zPosition(z)                              | The z axis height of the view during the animation phase. Not animatable. |
 | source(HeroID)                            | Transition from a view with given heroID |
 | arc(intensity)                            | Make position animation follow a natural arc curve. |
 | cascade(deltaDelay, direction, forceMatchedToWait)        | Apply increasing delay to view's subview |
@@ -156,10 +162,6 @@ Some of the modifiers **won't** work with matched views(views with the same `her
 NOTE: For other modifiers that works with matched views, the target view's modifiers will be used. the source view's modifiers will be ignored.
 
 ## Modifier Details
-
-### zPosition Modifier
-Use the zPosition modifier to manually adjust the draw order during the transition. Inside the same coordinate space, views with the highest zPosition will appear on top of all the other views.
-Note that if the view is in a local coordinate space, it shares the same zPosition globally with the nearest global-spaced parent view. The zPosition modifier only adjust the draw order between sibling views inside the same coordinate space. Checkout [Coordinate Space](#coordinate-space) for more detail.
 
 ### Arc Modifier
 When animating `position`, if **arc** is enabled. the view will follow a natural arc curve instead of going to the target position directly. See [material design](https://material.io/guidelines/motion/movement.html#movement-movement-within-screen-bounds) for more details.
@@ -190,7 +192,6 @@ NOTE: matched views(views with the same `heroID`) won't have the cascading effec
 ### ignoreSubviewModifiers Modifier
 
 The `ignoreSubviewModifiers` modifier disables all `heroModifiers` attributes for a view's direct subviews.
-
 
 ### useScaleBasedSizeChange Modifier
 
