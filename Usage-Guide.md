@@ -168,10 +168,10 @@ When animating `position`, if **arc** is enabled. the view will follow a natural
 
 The **intensity** parameter is a number that determine the curve's intensity. A value of 0 means no curve. A value of 1 means a natural downward curve. This value can be negative or above 1. Default is 1.
 
-Use the debug plugin and enable **Show Curves** to see the actually arc curve objects follows.
+Use the debug plugin and enable **Show Curves** to see the actual arc curve objects follows.
 
 ### Source Modifier
-The `source` modifier allows a view to be transitioned from a view with the matching heroID.
+The `source` modifier allows a view to be transitioned from a view with the given heroID.
 
 ##### See the Menu Example for how `source` is used.
 
