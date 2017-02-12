@@ -59,4 +59,31 @@ public func cancel(animate: Bool = true)
 public func apply(modifiers: [HeroModifier], to view: UIView)
 ```
 
+## Sample Gesture Recognizer Handler
+
+This example is taken from `ImageViewController.swift` inside the example project.
+
+```swift
+  func pan() {
+    let translation = panGR.translation(in: nil)
+    let progress = translation.y / 2 / collectionView!.bounds.height
+    switch panGR.state {
+    case .began:
+      Hero.shared.setDefaultAnimationForNextTransition(.fade)
+      hero_dismissViewController()
+    case .changed:
+      Hero.shared.update(progress: Double(progress))
+      if let cell = collectionView?.visibleCells[0]  as? ScrollingImageCell {
+        let currentPos = CGPoint(x: translation.x + view.center.x, y: translation.y + view.center.y)
+        Hero.shared.apply(modifiers: [.position(currentPos)], to: cell.imageView)
+      }
+    default:
+      if progress + panGR.velocity(in: nil).y / collectionView!.bounds.height > 0.3 {
+        Hero.shared.end()
+      } else {
+        Hero.shared.cancel()
+      }
+    }
+  }
+```
 
