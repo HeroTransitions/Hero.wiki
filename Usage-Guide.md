@@ -140,6 +140,7 @@ Checkout [HeroModifier.swift](https://github.com/lkzhao/Hero/blob/master/Sources
 | timingFunction(c1x, c1y, c2x, c2y)                 | Custom cubic bezier timing function for the animation |
 | spring(stiffness, damping)                | **(iOS 9+)** Use spring animation with custom stiffness & damping. The duration will be automatically calculated. Will be ignored if `arc`, `curve`, or `duration` is set. |
 | useGlobalCoordinateSpace                  | Force the view to use global coordinate space |
+| overlay(color:,opacity)                   | Animate an overlay on top of the view |
 | source(HeroID)                            | Transition from a view with given heroID |
 | arc(intensity)                            | Make position animation follow a natural arc curve. |
 | cascade(deltaDelay, direction, forceMatchedToWait)        | Apply increasing delay to view's subview |
@@ -149,6 +150,8 @@ Checkout [HeroModifier.swift](https://github.com/lkzhao/Hero/blob/master/Sources
 | useNormalSnapshot | Change snapshot type to NormalSnapshot, see [Snapshot Types](#snapshot-types) |
 | useLayerRenderSnapshot | Change snapshot type to LayerRenderSnapshot, see [Snapshot Types](#snapshot-types) |
 | useNoSnapshot | Change snapshot type to NoSnapshot, see [Snapshot Types](#snapshot-types) |
+| beginWith(modifiers:) | Apply modifiers directly to the view at the start of the transition. Without animation. |
+| beginWithIfMatched(modifiers:) | Same as `beginWith` but effective only when matched. |
 
 #### Modifiers Support for matched views
 Some of the modifiers **won't** work with matched views(views with the same `heroID`). These are:
