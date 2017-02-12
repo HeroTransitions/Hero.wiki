@@ -24,6 +24,11 @@ Use **Hero.shared** object to interact and change the default animation for your
   func setContainerColorForNextTransition(_ color: UIColor?)
 ```
 
+## Supported default animations
+
+Please checkout [HeroDefaultAnimations.swift](https://github.com/lkzhao/Hero/blob/master/Sources/HeroDefaultAnimations.swift#L25) for supported animations.
+
+Many of these animations support directions(up, down, left, right).
 
 ## .auto Animation Type
 
@@ -34,6 +39,18 @@ Use **Hero.shared** object to interact and change the default animation for your
 * `.slide` if animating within a UITabbarController.
 * `.fade` if presenting modally.
 * `.none` if presenting modally with `modalPresentationStyle == .overFullScreen`.
+
+## .selectBy(presenting:, dismissing:) Animation Type
+
+Will determine the animation type by whether or not we are presenting or dismissing.
+
+For example:
+
+```swift
+.selectBy(presenting:.push(.left), dismissing:.pull(.right))
+```
+
+Will use left push animation if presenting a VC, or right pull animation when dismissing a VC.
 
 ## Note
 
