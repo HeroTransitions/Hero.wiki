@@ -54,4 +54,4 @@ Will use left push animation if presenting a VC, or right pull animation when di
 
 ## Note
 
-Other than `.auto` & `.none`, default animations will override `heroModifiers` on source & destination root views.
+Other than `.auto` & `.none`, default animations will override `heroModifiers` on source & destination root views during the transition.
