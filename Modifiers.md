@@ -1,4 +1,4 @@
-Checkout [HeroModifier.swift](https://github.com/lkzhao/Hero/blob/master/Sources/HeroModifier.swift) for definition details.
+#### Checkout [HeroModifier.swift](https://github.com/lkzhao/Hero/blob/master/Sources/HeroModifier.swift) for up-to-date modifier details.
 
 ### Basic Modifiers
 * fade
