@@ -1,6 +1,3 @@
-
-## Coordinate Space
-
 ### Global Coordinate Space (default before 0.1.3)
 
 Animating views are **not** affected by parent views' attributes. Does not move with the parent view. I.e. They are being taken out of the view hierarchy once heroModifiers are applied. Use `useGlobalCoordinateSpace` modifier to force this behavior after 0.1.3.
