@@ -174,61 +174,6 @@ Hero creates snapshots of your animating views when performing animations. Use t
      Force Hero to not create any snapshot when animating this view. Hence Hero will animate on the view directly.
      This will mess up the view hierarchy. Therefore, view controllers have to rebuild its view structure after the transition finishes.
 
-## Coordinate Space
-
-### Global Coordinate Space (default before 0.1.3)
-
-Animating views are **not** affected by parent views' attributes. Does not move with the parent view. I.e. They are being taken out of the view hierarchy once heroModifiers are applied. Use `useGlobalCoordinateSpace` modifier to force this behavior after 0.1.3.
-
-<img src="https://cdn.rawgit.com/lkzhao/Hero/ecec15de7747d9541db9af62e4001da6bf0b3896/Resources/globalCoordinate.svg" />
-
-### Local Coordinate Space (default after 0.1.3)
-
-Animating views moves along with its parent view. Note that when a view is matched, or when `source` or `useGlobalCoordinateSpace` modifiers are used, the view will go back to global coordinate space.
-
-<img src="https://cdn.rawgit.com/lkzhao/Hero/ecec15de7747d9541db9af62e4001da6bf0b3896/Resources/localCoordinate.svg" />
-
-For the examples above, the following heroModifiers are applied.
-
-```swift
-greyView.heroModifiers = [.translate(y:100)]
-blackView.heroModifiers = nil
-redView.heroModifiers = [.translate(x:50)]
-```
-
-## Navigation Helpers (dismiss, replace, unwind)
-
-Hero provides some useful navigation extension methods on UIViewController. Use these alongside with `pushViewController`, `presentViewController` to navigate between view controllers.
-
-#### func hero_dismissViewController()
-
-     Dismiss the current view controller with animation. Will perform a navigationController.popViewController 
-     if the current view controller is contained inside a navigationController.
-
-#### func hero_replaceViewController(with:UIViewController)
-
-     Replace the current view controller with another VC on the navigation/modal stack.
-
-#### func hero_unwindToRootViewController()
-
-     Unwind to the root view controller using Hero.
-
-#### func hero_unwindToViewController(_ toViewController:)
-
-     Unwind to a specific view controller using Hero.
-
-#### func hero_unwindToViewController(withSelector: Selector)
-
-     Unwind to a view controller that responds to the given selector using Hero.
-
-#### func hero_unwindToViewController(withClass: AnyClass)
-
-     Unwind to a view controller with given class using Hero.
-
-#### func hero_unwindToViewController(withMatchBlock: (UIViewController) -> Bool)
-
-     Unwind to a view controller that the match block returns true on.
-
 ## UINavigationController & UITabBarController
 Hero also support transitions within a navigation controller or a tabbar controller.
 Just set the 'isHeroEnabled' attribute to true on the UINavigationController instance. Same for UITabBarController.
