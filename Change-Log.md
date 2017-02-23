@@ -1,3 +1,22 @@
+## 0.3.2
+* new properties for specifying default animations
+```swift
+extension UIViewController {
+  /// default hero animation type for presenting & dismissing modally
+  public var heroModalAnimationType: HeroDefaultAnimationType
+}
+extension UINavigationController {
+  /// default hero animation type for push and pop within the navigation controller
+  public var heroNavigationAnimationType: HeroDefaultAnimationType
+}
+extension UITabBarController {
+  /// default hero animation type for switching tabs within the tab bar controller
+  public var heroTabBarAnimationType: HeroDefaultAnimationType
+}
+```
+* bug fixes https://github.com/lkzhao/Hero/issues/90 https://github.com/lkzhao/Hero/issues/85
+* basic support for animating UIVisualEffectView's effect property in iOS 10
+
 ## 0.1.7
 * fix a zPosition regression introduced in 0.1.5
 
