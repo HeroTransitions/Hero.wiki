@@ -17,6 +17,25 @@ extension UITabBarController {
 * bug fixes https://github.com/lkzhao/Hero/issues/90 https://github.com/lkzhao/Hero/issues/85
 * basic support for animating UIVisualEffectView's effect property in iOS 10
 
+## 0.3.0
+* support `.overFullScreen` modalPresentationStyle
+* Implement many new default transitions. (fade was the only default transition before this update)
+
+  * **.push(direction: Direction)**
+  * **.pull(direction: Direction)**
+  * **.cover(direction: Direction)**
+  * **.uncover(direction: Direction)**
+  * **.slide(direction: Direction)**
+  * **.zoomSlide(direction: Direction)**
+  * **.pageIn(direction: Direction)**
+  * **.pageOut(direction: Direction)**
+
+* a few new modifiers:
+  * **beginWith(modifiers:[HeroModifier])**
+  * **durationMatchLongest**
+  * **overlay(color:UIColor, opacity:CGFloat)**
+  * **masksToBounds(_ masksToBounds: Bool)**
+
 ## 0.1.7
 * fix a zPosition regression introduced in 0.1.5
 
