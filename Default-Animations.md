@@ -6,7 +6,24 @@ Starting with **0.3.0**. Hero provides several default transitions. These can al
 
 ## Methods for changing the default animations
 
-Use **Hero.shared** object to interact and change the default animation for your next transition.
+Use the following properties to change default animation type for different presentation methods.
+
+```swift
+extension UIViewController {
+  /// default hero animation type for presenting & dismissing modally
+  public var heroModalAnimationType: HeroDefaultAnimationType
+}
+extension UINavigationController {
+  /// default hero animation type for push and pop within the navigation controller
+  public var heroNavigationAnimationType: HeroDefaultAnimationType
+}
+extension UITabBarController {
+  /// default hero animation type for switching tabs within the tab bar controller
+  public var heroTabBarAnimationType: HeroDefaultAnimationType
+}
+```
+
+Use **Hero.shared** object to override the default animation for your next transition.
 
 ```swift
   /// Turn off built-in animation for next transition
