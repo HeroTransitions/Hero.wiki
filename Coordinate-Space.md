@@ -17,3 +17,5 @@ greyView.heroModifiers = [.translate(y:100)]
 blackView.heroModifiers = nil
 redView.heroModifiers = [.translate(x:50)]
 ```
+
+When using local coordinate space, the view is contained inside a global coordinate spaced view. Other global spaced view might appear on top of these local spaced views. If you want a view to appear on top of another global spaced view, you will have to change it to global spaced as well by using the `useGlobalCoordinateSpace` modifier.
