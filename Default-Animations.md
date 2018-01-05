@@ -43,7 +43,7 @@ Use **Hero.shared** object to override the default animation for your next trans
 
 ## Supported default animations
 
-Please checkout [HeroDefaultAnimations.swift](https://github.com/lkzhao/Hero/blob/master/Sources/HeroDefaultAnimations.swift#L25) for supported animations.
+Please checkout [HeroDefaultAnimationType](https://github.com/lkzhao/Hero/blob/master/Sources/Preprocessors/DefaultAnimationPreprocessor.swift#L25) for all supported animations.
 
 Many of these animations support directions(up, down, left, right).
 
